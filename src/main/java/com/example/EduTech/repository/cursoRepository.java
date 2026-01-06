@@ -68,7 +68,7 @@ public class cursoRepository {
         listaCursos.removeIf(x ->x.getId()==id);
     }
 
-     public curso actualizar(curso c) {
+    public curso actualizar(curso c) {
         int id = 0;
         int idPosicion = 0;
 

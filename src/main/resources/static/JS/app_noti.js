@@ -1,4 +1,6 @@
-const API_URL2 = "http://localhost:8080/noti";
+const API_URL2= "/api/v1/noti";
+
+
 
 // Obtener todas las notificaciones
 async function listarNoti() {
@@ -11,6 +13,8 @@ async function listarNoti() {
     return [];
   }
 }
+
+
 
 // Obtener una notificación por ID
 async function buscarNoti(id) {
@@ -28,9 +32,7 @@ async function agregarNoti(mensaje) {
   try {
     const response = await fetch(API_URL2, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: {  'Content-Type': 'application/json' },
       body: JSON.stringify({ mensaje }),
     });
     return await response.json();
@@ -77,4 +79,16 @@ async function totalNotiV2() {
     console.error("Error en totalNotiV2:", error);
     return 0;
   }
+
+
+
+}
+
+const noti = {
+  listarNoti,
+  buscarNoti,
+  agregarNoti,
+  actualizarNoti,
+  eliminarNoti,
+  totalNotiV2,
 }

@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/api/v1/cursos";
+const API_URL= "/api/v1/cursos";
 
 function listarCursos(){
     fetch(API_URL)
@@ -26,7 +26,11 @@ function listarCursos(){
 }
 
 let curso
-listarCursos();
+document.addEventListener('DOMContentLoaded', function() {
+    listarCursos();
+});
+
+
 
 
 

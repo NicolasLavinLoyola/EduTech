@@ -22,20 +22,12 @@
 
                 <div class="collapse navbar-collapse" id="navbarContent">
 
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    </ul>
-
-                    <form class="d-flex my-2 my-lg-0 mx-auto" role="search" id="search-form" method="get">
-                        <fieldset class="d-flex"> <input class="form-control me-2" type="text" id="search-input"
-                                placeholder="Buscar" aria-label="Buscar" />
-                            <input class="btn btn-outline-info" type="submit" value="Buscar" />
-                            <i class="search-icon"></i>
-                        </fieldset>
-                    </form>
 
                     <div class="d-flex ms-auto">
                         <button class="btn btn-danger me-2" onclick="cerrarSesion()">Cerrar Sesion</button>
-                        <button class="btn btn-success" onclick="location.href='carrito.html'">Ver carrito</button>
+                        <button class="btn btn-success me-2" onclick="location.href='carrito.html'">Ver carrito</button>
+                        <button class="btn btn-success " onclick="location.href='crearReporte.html'">Crear reporte</button>
+                        
                     </div>
 
                 </div>
@@ -108,13 +100,37 @@
                         </tbody>
                     </table>
                 </div>
-                <p>Total de item: <span id="totalCarrito"></span></p>
+                <p>Total de item: <span id="totalCarrito">0</span></p>
+                <p>Total a pagar: <span id="totalPrecio">0</span></p>
             </div>
         </div>
     </div>
+    
+    <script>
+        async function mostrarNotificaciones() {
+            const notificaciones = await noti.listarNoti(); // Esta funcion viene de tu app_noti.js
+            const tabla = document.querySelector("#tablaNotis tbody");
+            tabla.innerHTML = ""; // Limpiar tabla
+
+            notificaciones.forEach(noti => {
+                const fila = `
+                    <tr>
+                        <td>${noti.id}</td>
+                        <td>${noti.mensaje}</td>
+                    </tr>
+                `;
+                tabla.innerHTML += fila;
+            });
+
+            const total = await noti.totalNotiV2(); //Tambien viene de app_noti.js
+            document.getElementById("totalNoti").textContent = total;
+        }
+    </script>
+    <script src="JS/app_noti.js"></script>
+    <script src="JS/app_carrito.js"></script>
     <script src="JS/app.js"></script>
     <script src="JS/app_i.js"></script>
-    <script src="JS/app_carrito.js"></script>
+    <script src="JS/crear_reporte.js"></script>
 
 
 </body>

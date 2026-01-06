@@ -11,31 +11,27 @@ public class notiService {
     private notiRepository notiRepository;
 
     public List<noti> getNotis() {
-        return notiRepository.obtenerNoti();
-    }
-
-    public noti geNoti(int id) {
-        return notiRepository.buscarPorId(id);
+        return notiRepository.findAll();
     }
 
     public noti saveNoti(noti noti) {
-        return notiRepository.guardarNoti(noti);
+        return notiRepository.save(noti);
     }
 
     public noti updateNoti(noti noti) {
-        return notiRepository.actualizarNoti(noti);
+        return notiRepository.save(noti);
     }
 
     public int totalNoti(){
-        return notiRepository.obtenerNoti().size();
+        return (int) notiRepository.count();
     }
 
     public String deleteNoti(int id){
-        notiRepository.eliminarNoti(id);
+        notiRepository.deleteById(id);
         return "Notificaion eliminada";  
     }
 
     public int totalNotiV2(){
-        return notiRepository.totalNoti();
+        return (int) notiRepository.count();
     }
 }

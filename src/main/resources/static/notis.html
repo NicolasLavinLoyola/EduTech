@@ -41,13 +41,13 @@
         tabla.innerHTML += fila;
     });
 
-    const total = await totalNotiV2(); // También viene de app_noti.js
+    const total = await noti.totalNotiV2(); // También viene de app_noti.js
     document.getElementById("totalNoti").textContent = total;
 }
 </script>
 <script src="JS/app_noti.js"></script>
 <script>
-    noti.listarNoti();
+    mostrarNotificaciones(); // Mostrar las notificaciones al cargar la págin
 </script>
 
 </body>
